@@ -5,6 +5,7 @@ namespace Goldnead\Messaging\Tests;
 use Goldnead\Messaging\ServiceProvider;
 use Goldnead\Teams\Models\Team;
 use Goldnead\Teams\TeamsManager;
+use Illuminate\Filesystem\Filesystem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Statamic\Contracts\Auth\User as UserContract;
 use Statamic\Facades\User;
@@ -90,7 +91,7 @@ abstract class TestCase extends AddonTestCase
         parent::tearDown();
 
         if ($this->usersDirectory !== null && is_dir($this->usersDirectory)) {
-            (new \Illuminate\Filesystem\Filesystem)->deleteDirectory($this->usersDirectory);
+            (new Filesystem)->deleteDirectory($this->usersDirectory);
         }
     }
 
