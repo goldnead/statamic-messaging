@@ -39,6 +39,12 @@ jobs:
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, pdo_sqlite, sqlite3, intl, fileinfo
           coverage: none
 
+      # Every Pint release without a security advisory needs PHP 8.3. The tests do
+      # not run Pint; the "Code style" job still does.
+      - name: Drop Pint on PHP 8.2
+        if: matrix.php == '8.2'
+        run: composer remove laravel/pint --dev --no-update --no-interaction
+
       - name: Install dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
