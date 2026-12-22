@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The Control-Panel bundle is built against Statamic 6.45.0. Composer no longer installs 6.42.0, the version it was built against before, because of security advisories. No source change.
+
 ## 0.1.3 — 2026-11-30
 
 Patch: fixes and logging only, no change a host has to adapt to. The one signature change (`markRead()` returns an `int`) is additive for callers.
